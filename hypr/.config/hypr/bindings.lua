@@ -1,14 +1,17 @@
 hl.unbind("SUPER + SHIFT + G")
 hl.unbind("SUPER + SHIFT + C")
+hl.unbind("SUPER + SHIFT + M")
 
-o.bind("SUPER + E", "File manager", { launch = "nautilus --new-window" })
-o.bind("SUPER + Y", "Yazi", { tui = "yazi" })
+hl.unbind("SUPER + ALT + RETURN") -- Tmux
+hl.unbind("SUPER + ALT + K") -- Tmux keybindings
+hl.unbind("SUPER + CTRL + RETURN") -- Herdr
+hl.unbind("SUPER + CTRL + K") -- Herdr keybindings
+
+o.bind("SUPER + E", "File manager", { omarchy = "files" })
 o.bind("SUPER + SHIFT + V", "Vi Mongo", "uwsm-app -- xdg-terminal-exec vi-mongo")
 o.bind("SUPER + SHIFT + G", "Git", { tui = "lazygit" })
 o.bind("SUPER + SHIFT + C", "VS Code", { launch = "code" })
 
--- Treat VS Code as a terminal so SUPER+C/V send Ctrl/Shift+Insert (works in
--- editor and integrated terminal) instead of Ctrl+C/V (SIGINT in terminal).
 o.window("com.microsoft.VSCode", { tag = "+terminal" })
 
 local hs = dofile(os.getenv("HOME") .. "/.config/hypr/hyprsplit/init.lua")
@@ -20,9 +23,6 @@ local LAPTOP = "eDP-2"
 hs.config({ num_workspaces = 10 })
 hs.monitor_priority({ ACER, LG, LAPTOP })
 
--- nil when the monitor is off (closed lid) or unplugged, so its keys no-op
--- instead of hijacking whichever monitor happens to be focused. Exception: with
--- a single monitor there is nothing to hijack, so every key targets it.
 local function monitor(selector)
 	local others = {}
 	for _, m in ipairs(hl.get_monitors()) do
@@ -64,6 +64,7 @@ for workspace = 1, 10 do
 
 	hl.unbind("SUPER + " .. digit)
 	hl.unbind("SUPER + SHIFT + " .. digit)
+	hl.unbind("SUPER + CTRL + " .. digit)
 
 	o.bind("SUPER + " .. digit, "Workspace " .. workspace .. " on LG", focus_workspace(LG, workspace))
 	o.bind(
@@ -88,6 +89,10 @@ for workspace = 1, 10 do
 end
 
 o.bind("SUPER + SHIFT + ESCAPE", "Away (black screen on Acer)", function()
-	hl.dispatch(hl.dsp.exec_cmd("omarchy-theme-bg-set ~/.config/hypr/black.png; omarchy-toggle bar-off on; omarchy-shell -q omarchy.bar syncHidden"))
+	hl.dispatch(
+		hl.dsp.exec_cmd(
+			"omarchy-theme-bg-set ~/.config/hypr/black.png; omarchy-toggle bar-off on; omarchy-shell -q omarchy.bar syncHidden"
+		)
+	)
 	focus_workspace(ACER, 10)()
 end)

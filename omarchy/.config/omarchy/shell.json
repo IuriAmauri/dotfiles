@@ -1,16 +1,38 @@
 {
   "bar": {
-    "centerAnchor": "omarchy.clock",
+    "background": "glassy",
     "layout": {
       "center": [
         {
-          "id": "omarchy.indicators"
-        },
-        {
-          "id": "omarchy.clock",
           "format": "dddd HH:mm",
           "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "omarchy.clock",
           "verticalFormat": "HH\n—\nmm"
+        }
+      ],
+      "centerBegin": [
+        {
+          "id": "omarchy.indicators"
+        }
+      ],
+      "centerEnd": [
+        {
+          "cities": [
+            {
+              "name": "Eastern",
+              "zone": "Canada/Eastern"
+            },
+            {
+              "name": "Vancouver",
+              "zone": "America/Vancouver"
+            },
+            {
+              "name": "Sao Paulo",
+              "zone": "America/Sao_Paulo"
+            }
+          ],
+          "id": "omarchy.elsewhen",
+          "units": "C"
         },
         {
           "id": "omarchy.system-update"
@@ -29,8 +51,8 @@
           "id": "omarchy.tray"
         },
         {
-          "id": "omapaper",
-          "folder": "~/Pictures/Wallpapers"
+          "folder": "~/Pictures/Wallpapers",
+          "id": "omapaper"
         },
         {
           "id": "iuri.vpn"
@@ -56,10 +78,16 @@
         {
           "id": "omarchy.keyboard-layout"
         }
-      ]
+      ],
+      "tray": []
     },
-    "position": "top",
-    "transparent": false
+    "position": "top"
+  },
+  "disabledPlugins": [
+    "omarchy.mv7plus"
+  ],
+  "dock": {
+    "visibility": "hidden"
   },
   "idle": {
     "lock": 300,
