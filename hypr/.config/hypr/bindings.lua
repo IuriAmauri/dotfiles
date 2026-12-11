@@ -14,14 +14,9 @@ o.bind("SUPER + SHIFT + C", "VS Code", { launch = "code" })
 
 o.window("com.microsoft.VSCode", { tag = "+terminal" })
 
-local hs = dofile(os.getenv("HOME") .. "/.config/hypr/hyprsplit/init.lua")
-
 local ACER = "Acer Technologies X32 V2 15380001D3900"
 local LG = "LG Electronics LG ULTRAFINE 308NTYT8W962"
 local LAPTOP = "eDP-2"
-
-hs.config({ num_workspaces = 10 })
-hs.monitor_priority({ ACER, LG, LAPTOP })
 
 local function monitor(selector)
 	local others = {}
@@ -40,8 +35,7 @@ local function focus_workspace(selector, workspace)
 	return function()
 		local m = monitor(selector)
 		if m then
-			hl.dispatch(hl.dsp.focus({ monitor = m }))
-			hs.dsp.focus({ workspace = workspace })()
+			o.workspaces.focus(workspace, m.name)()
 		end
 	end
 end
@@ -50,8 +44,13 @@ local function move_to_workspace(selector, workspace)
 	return function()
 		local m, window = monitor(selector), hl.get_active_window()
 		if m and window then
-			hl.dispatch(hl.dsp.focus({ monitor = m }))
-			hs.dsp.window.move({ window = window, workspace = workspace, follow = true })()
+			local id = o.workspaces.workspace_id(m, workspace)
+			hl.dispatch(hl.dsp.focus({ monitor = m.name }))
+			hl.dispatch(hl.dsp.window.move({
+				workspace = tostring(id),
+				follow = true,
+				window = "address:" .. window.address,
+			}))
 		end
 	end
 end
@@ -87,12 +86,3 @@ for workspace = 1, 10 do
 		move_to_workspace(LAPTOP, workspace)
 	)
 end
-
-o.bind("SUPER + SHIFT + ESCAPE", "Away (black screen on Acer)", function()
-	hl.dispatch(
-		hl.dsp.exec_cmd(
-			"omarchy-theme-bg-set ~/.config/hypr/black.png; omarchy-toggle bar-off on; omarchy-shell -q omarchy.bar syncHidden"
-		)
-	)
-	focus_workspace(ACER, 10)()
-end)

@@ -1,22 +1,4 @@
-_zsh_default_editor() {
-  local editor=plain
-  local state="$HOME/.local/state/omarchy/defaults/editor"
-  [[ -r $state ]] && read -r editor <"$state"
-  [[ $editor == sublime_text ]] && editor=subl
-
-  if [[ -n ${WAYLAND_DISPLAY:-} ]] && (( $+commands[$editor] )); then
-    case $editor in
-      subl) print -r -- "subl -w"; return ;;
-      code | cursor | zeditor) print -r -- "$editor --wait"; return ;;
-      emacs) print -r -- "emacs"; return ;;
-    esac
-  fi
-  print -r -- "omarchy-launch-editor --inline"
-}
-
-export EDITOR="$(_zsh_default_editor)"
-unfunction _zsh_default_editor
-
+export EDITOR="$HOME/.local/bin/editor-wait"
 export SUDO_EDITOR="$EDITOR"
 export VISUAL="$EDITOR"
 

@@ -1,0 +1,16 @@
+#!/bin/bash
+
+editor=plain
+state="$HOME/.local/state/omarchy/defaults/editor"
+[[ -r $state ]] && read -r editor <"$state"
+[[ $editor == sublime_text ]] && editor=subl
+
+if [[ -n ${WAYLAND_DISPLAY:-} ]] && command -v "$editor" >/dev/null; then
+  case $editor in
+  subl) exec subl -w "$@" ;;
+  code | cursor | zeditor) exec "$editor" --wait "$@" ;;
+  emacs) exec emacs "$@" ;;
+  esac
+fi
+
+exec omarchy-launch-editor --inline "$@"

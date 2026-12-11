@@ -43,7 +43,7 @@
       ],
       "left": [
         {
-          "id": "iuri.workspaces"
+          "id": "omarchy.workspaces"
         }
       ],
       "right": [
@@ -87,7 +87,7 @@
     "omarchy.mv7plus"
   ],
   "dock": {
-    "visibility": "hidden"
+    "visibility": "off"
   },
   "idle": {
     "lock": 300,
